@@ -1,0 +1,13 @@
+{
+  "state": {
+    "current_atoms": {
+      "useful": 0, "completed": 0, "failed": 0, "terminal": 0,
+      "tokens": 0, "cost_usd": 0.0, "days": 7
+    },
+    "prior_atoms": {
+      "useful": 0, "completed": 0, "failed": 0, "terminal": 0,
+      "tokens": 0, "cost_usd": 0.0, "days": 7
+    }
+  },
+  "context": {}
+}

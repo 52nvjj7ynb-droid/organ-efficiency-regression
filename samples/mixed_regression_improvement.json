@@ -1,0 +1,15 @@
+{
+  "state": {
+    "current_atoms": {
+      "useful": 8, "completed": 10, "failed": 1, "terminal": 11,
+      "tokens": 8000000, "cost_usd": 4.0, "days": 7
+    },
+    "prior_atoms": {
+      "useful": 6, "completed": 10, "failed": 1, "terminal": 11,
+      "tokens": 6000000, "cost_usd": 2.0, "days": 7
+    },
+    "span_start": "2026-06-04",
+    "span_end": "2026-06-11"
+  },
+  "context": {}
+}
