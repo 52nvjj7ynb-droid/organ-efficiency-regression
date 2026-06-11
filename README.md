@@ -97,12 +97,49 @@ The organ makes **no DB or network calls**, is deterministic, and fails safe to
 **no regressions / no routing** (`confidence: 0.0`) on missing or malformed
 atoms — it never emits a confident false regression.
 
+## Connection standard (`ports.json`)
+
+This organ ships the connection-standard manifest `ports.json`:
+
+```json
+{
+  "inputs": [
+    {"name": "current_atoms", "type": "object", "required": true},
+    {"name": "prior_atoms", "type": "object", "required": true},
+    {"name": "span_start", "type": "string", "required": false},
+    {"name": "span_end", "type": "string", "required": false}
+  ],
+  "outputs": [
+    {"name": "deltas", "type": "array"},
+    {"name": "regressions", "type": "array"},
+    {"name": "improvements", "type": "array"},
+    {"name": "regression_count", "type": "integer"},
+    {"name": "routed", "type": "array"}
+  ]
+}
+```
+
+`check_ports.py` (wired into CI) asserts that `ports.json` parses, every declared
+type exists in the type vocabulary (`types.json`), `decide()` **reads** every
+declared input name from `state`, and `decide()` **writes exactly** the declared
+output names as the top-level keys of its `output` dict.
+
+> **Vendored `types.json` — reconcile upstream.** The canonical orchestrator
+> vocabulary (`orchestrator/feat/drift-gate/types.json`) was unreachable
+> (HTTP 404) when this organ shipped, so the ports above are mapped to a
+> JSON-primitive vocabulary vendored locally in `types.json`. The type *names*
+> (`object`, `array`, `string`, `integer`) should be reconciled against the
+> canonical vocabulary once the orchestrator repo is readable; if the canonical
+> spec names these differently, only `types.json` + the `type` fields here
+> change — the wiring is unaffected.
+
 ## Run it
 
 ```bash
 echo '{"state":{"current_atoms":{"useful":6,"cost_usd":6.0,"days":7},"prior_atoms":{"useful":6,"cost_usd":3.0,"days":7}}}' | python3 organ.py
 
 python3 check_contract.py    # contract shape on every sample
+python3 check_ports.py       # ports.json connection standard
 python3 -m pytest -q         # unit tests
 ```
 

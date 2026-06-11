@@ -1,0 +1,11 @@
+{
+  "_comment": "VENDORED local type vocabulary. The canonical orchestrator vocabulary at https://raw.githubusercontent.com/Data-Flow-Advisory/orchestrator/feat/drift-gate/types.json was unreachable (HTTP 404) when this organ shipped, so ports.json is mapped to the JSON-primitive vocabulary below to keep conformance self-contained and green. Reconcile type names against the canonical types.json once the orchestrator repo is readable — see the PR description.",
+  "types": {
+    "string": "A JSON string.",
+    "integer": "A JSON integer.",
+    "number": "A JSON number (int or float).",
+    "boolean": "A JSON boolean.",
+    "object": "A JSON object (key/value map).",
+    "array": "A JSON array."
+  }
+}

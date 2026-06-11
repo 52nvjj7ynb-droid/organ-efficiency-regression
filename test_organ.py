@@ -241,3 +241,43 @@ def test_cli_invalid_json_failsafe_exit_1():
     assert r.returncode == 1
     data = json.loads(r.stdout)
     assert data["self_metric"]["confidence"] == 0.0
+
+
+# --------------------------------------------------------------------------- #
+# ports.json connection standard                                              #
+# --------------------------------------------------------------------------- #
+
+def test_ports_json_parses_and_shapes():
+    ports = json.loads((HERE / "ports.json").read_text())
+    assert isinstance(ports["inputs"], list)
+    assert isinstance(ports["outputs"], list)
+    for spec in ports["inputs"]:
+        assert {"name", "type", "required"} <= set(spec)
+        assert isinstance(spec["required"], bool)
+    for spec in ports["outputs"]:
+        assert {"name", "type"} <= set(spec)
+
+
+def test_ports_types_in_vocabulary():
+    vocab = set(json.loads((HERE / "types.json").read_text())["types"].keys())
+    ports = json.loads((HERE / "ports.json").read_text())
+    for spec in ports["inputs"] + ports["outputs"]:
+        assert spec["type"] in vocab, f"{spec['name']} type {spec['type']} not in vocab"
+
+
+def test_ports_inputs_are_read_and_outputs_written():
+    ports = json.loads((HERE / "ports.json").read_text())
+    src = (HERE / "organ.py").read_text()
+    for spec in ports["inputs"]:
+        assert f'"{spec["name"]}"' in src, f"input {spec['name']} not read in organ.py"
+    declared_out = {s["name"] for s in ports["outputs"]}
+    produced = set(decide(
+        {"current_atoms": _atoms(useful=1, cost_usd=1.0),
+         "prior_atoms": _atoms(useful=1, cost_usd=1.0)}, {})["output"].keys())
+    assert produced == declared_out
+
+
+def test_check_ports_script_passes():
+    r = subprocess.run([sys.executable, "check_ports.py"],
+                       capture_output=True, text=True, cwd=str(HERE))
+    assert r.returncode == 0, f"check_ports.py failed: {r.stdout}\n{r.stderr}"

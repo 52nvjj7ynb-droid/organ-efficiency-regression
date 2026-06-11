@@ -1,0 +1,15 @@
+{
+  "inputs": [
+    {"name": "current_atoms", "type": "object", "required": true},
+    {"name": "prior_atoms", "type": "object", "required": true},
+    {"name": "span_start", "type": "string", "required": false},
+    {"name": "span_end", "type": "string", "required": false}
+  ],
+  "outputs": [
+    {"name": "deltas", "type": "array"},
+    {"name": "regressions", "type": "array"},
+    {"name": "improvements", "type": "array"},
+    {"name": "regression_count", "type": "integer"},
+    {"name": "routed", "type": "array"}
+  ]
+}
